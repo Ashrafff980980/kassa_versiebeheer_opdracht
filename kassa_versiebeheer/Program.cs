@@ -55,5 +55,9 @@ decimal BerekenKorting(decimal bedrag)
 
     return 0;
 }
+decimal BerekenBtw(decimal bedragNaKorting)
+{
+    return bedragNaKorting * 0.21m;
+}
 
 
