@@ -3,16 +3,12 @@ const decimal MiddelKortingGrens = 50m;
 const decimal GroteKortingPercentage = 0.10m;
 const decimal MiddelKortingPercentage = 0.05m;
 const decimal BtwPercentage = 0.21m;
+
 Console.WriteLine("=== Kassa ===");
 
-Console.Write("Productnaam: ");
-string product = Console.ReadLine() ?? "";
-
-Console.Write("Prijs per stuk: ");
-decimal prijs = decimal.Parse(Console.ReadLine() ?? "");
-
-Console.Write("Aantal: ");
-int aantal = int.Parse(Console.ReadLine() ?? "");
+string product = LeesProductnaam();
+decimal prijs = LeesPrijs();
+int aantal = LeesAantal();
 
 decimal subtotaal = BerekenSubtotaal(prijs, aantal);
 decimal korting = BerekenKorting(subtotaal);
@@ -23,6 +19,54 @@ decimal totaal = BerekenTeBetalen(nakorting, btw);
 
 ToonKassabon(product, prijs, aantal, subtotaal, korting, btw, totaal);
 
+string LeesProductnaam()
+{
+    while (true)
+    {
+        Console.Write("Productnaam: ");
+        string invoer = (Console.ReadLine() ?? "").Trim();
+
+        if (!string.IsNullOrWhiteSpace(invoer))
+        {
+            return invoer;
+        }
+
+        Console.WriteLine("Vul een geldige productnaam in.");
+    }
+}
+
+decimal LeesPrijs()
+{
+    while (true)
+    {
+        Console.Write("Prijs per stuk: ");
+        string invoer = (Console.ReadLine() ?? "").Trim();
+
+        if (decimal.TryParse(invoer, out decimal waarde) && waarde > 0)
+        {
+            return waarde;
+        }
+
+        Console.WriteLine("Vul een geldig getal groter dan 0 in.");
+    }
+}
+
+int LeesAantal()
+{
+    while (true)
+    {
+        Console.Write("Aantal: ");
+        string invoer = (Console.ReadLine() ?? "").Trim();
+
+        if (int.TryParse(invoer, out int waarde) && waarde > 0)
+        {
+            return waarde;
+        }
+
+        Console.WriteLine("Vul een heel getal groter dan 0 in.");
+    }
+}
+
 decimal BerekenSubtotaal(decimal prijsPerStuk, int stuks)
 {
     return prijsPerStuk * stuks;
@@ -30,13 +74,13 @@ decimal BerekenSubtotaal(decimal prijsPerStuk, int stuks)
 
 decimal BerekenKorting(decimal bedrag)
 {
-    if (bedrag >= 100)
+    if (bedrag >= GroteKortingGrens)
     {
-        return bedrag * 0.10m;
+        return bedrag * GroteKortingPercentage;
     }
-    else if (bedrag >= 50)
+    else if (bedrag >= MiddelKortingGrens)
     {
-        return bedrag * 0.05m;
+        return bedrag * MiddelKortingPercentage;
     }
 
     return 0;
@@ -44,7 +88,7 @@ decimal BerekenKorting(decimal bedrag)
 
 decimal BerekenBtw(decimal bedragNaKorting)
 {
-    return bedragNaKorting * 0.21m;
+    return bedragNaKorting * BtwPercentage;
 }
 
 decimal BerekenTeBetalen(decimal bedragNaKorting, decimal btwBedrag)
