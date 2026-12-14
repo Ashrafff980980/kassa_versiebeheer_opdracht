@@ -42,5 +42,18 @@ decimal BerekenSubtotaal(decimal prijsPerStuk, int stuks)
 {
     return prijsPerStuk * stuks;
 }
+decimal BerekenKorting(decimal bedrag)
+{
+    if (bedrag >= 100)
+    {
+        return bedrag * 0.10m;
+    }
+    else if (bedrag >= 50)
+    {
+        return bedrag * 0.05m;
+    }
+
+    return 0;
+}
 
 
