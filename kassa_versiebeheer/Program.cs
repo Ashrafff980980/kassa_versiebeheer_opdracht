@@ -1,4 +1,9 @@
-﻿Console.WriteLine("=== Kassa ===");
+﻿const decimal GroteKortingGrens = 100m;
+const decimal MiddelKortingGrens = 50m;
+const decimal GroteKortingPercentage = 0.10m;
+const decimal MiddelKortingPercentage = 0.05m;
+const decimal BtwPercentage = 0.21m;
+Console.WriteLine("=== Kassa ===");
 
 Console.Write("Productnaam: ");
 string product = Console.ReadLine() ?? "";
