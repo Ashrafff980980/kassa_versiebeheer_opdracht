@@ -60,4 +60,9 @@ decimal BerekenBtw(decimal bedragNaKorting)
     return bedragNaKorting * 0.21m;
 }
 
+decimal BerekenTeBetalen(decimal bedragNaKorting, decimal btwBedrag)
+{
+    return bedragNaKorting + btwBedrag;
+}
+
 
