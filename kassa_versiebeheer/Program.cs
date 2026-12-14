@@ -38,5 +38,9 @@ Console.WriteLine("BTW: " + btw.ToString("C"));
 Console.WriteLine("--------------------------");
 Console.WriteLine("Te betalen: " + totaal.ToString("C"));
 Console.WriteLine("==========================");
+decimal BerekenSubtotaal(decimal prijsPerStuk, int stuks)
+{
+    return prijsPerStuk * stuks;
+}
 
 
